@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- No backend or database: all site content lives in one client-side store (`src/lib/site-store.tsx`, defaults in `src/lib/site-defaults.ts`) persisted to localStorage; the admin panel edits that store. Why: the brief forbids any backend.
+- UI is hand-written with Tailwind and the local `src/components/site` pieces (own icons, modal, toast); do not import `src/components/ui`, lucide or other UI libraries. Why: the user banned external component libraries.
+- Site images are files in `public/images`, referenced as `/images/<name>` through `SafeImage` (has a fallback). Why: the user requires local public assets for deployment.
