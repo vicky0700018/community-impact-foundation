@@ -156,14 +156,7 @@ export function TestimonialCards() {
         {items.map((item, index) => (
           <Reveal key={item.id} delay={(index % 3) * 100}>
             <figure className="card-soft card-lift flex h-full flex-col p-7">
-              <div className="flex items-center justify-between gap-2">
-                <Icon name="quote" className="h-8 w-8 text-gold" />
-                {item.isDemo !== false && content.settings.showDemoLabels ? (
-                  <span className="rounded-full border border-gold/60 bg-gold/15 px-2.5 py-0.5 text-[0.68rem] font-semibold text-forest">
-                    Sample
-                  </span>
-                ) : null}
-              </div>
+              <Icon name="quote" className="h-8 w-8 text-gold" />
               <blockquote className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">
                 “{item.quote}”
               </blockquote>
