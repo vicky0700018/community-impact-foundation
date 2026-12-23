@@ -39,7 +39,7 @@ function AboutPage() {
 
       <section className="py-20 sm:py-24">
         <div className="container-site grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <Reveal>
+          <Reveal className="min-w-0">
             <span className="eyebrow">Who We Are</span>
             <h2 className="mt-3 text-3xl leading-tight font-semibold text-forest sm:text-4xl">
               Rooted in Rural Maharashtra
@@ -50,7 +50,7 @@ function AboutPage() {
               <Paragraphs text={about.purpose} className="mt-2 text-sm text-muted-foreground" />
             </div>
           </Reveal>
-          <Reveal delay={120}>
+          <Reveal delay={120} className="min-w-0">
             <div className="overflow-hidden rounded-[2rem] shadow-elegant">
               <SafeImage
                 src={about.image}
@@ -101,7 +101,7 @@ function AboutPage() {
             title="Registered and Accountable"
             intro="Global Social Development Foundation is incorporated under the Companies Act as a Section 8 company. Its corporate details are set out here for transparency."
           />
-          <Reveal delay={120}>
+          <Reveal delay={120} className="min-w-0">
             <dl className="card-soft overflow-hidden">
               {LEGAL_DETAILS.map((row, index) => (
                 <div

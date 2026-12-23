@@ -9,7 +9,7 @@ import {
 } from "react";
 
 import { DEFAULT_CONTENT } from "./site-defaults";
-import type { PageKey, SiteContent } from "./site-types";
+import type { AdminActivity, PageKey, SiteContent } from "./site-types";
 import { checkDemoCredentials } from "./validation";
 
 const CONTENT_KEY = "gsdf-content-v1";
@@ -19,6 +19,8 @@ type SiteContextValue = {
   content: SiteContent;
   hydrated: boolean;
   update: <K extends keyof SiteContent>(key: K, value: SiteContent[K]) => void;
+  replaceContent: (next: unknown) => void;
+  logActivity: (section: string, action: string, detail: string) => void;
   resetContent: () => void;
   /** null until the browser session has been read. */
   isAdmin: boolean | null;
@@ -87,6 +89,24 @@ export function SiteProvider({ children }: { children: ReactNode }) {
     setContent((prev) => ({ ...prev, [key]: value }));
   }, []);
 
+  const replaceContent = useCallback((next: unknown) => {
+    setContent(mergeSaved(next));
+  }, []);
+
+  const logActivity = useCallback((section: string, action: string, detail: string) => {
+    const entry: AdminActivity = {
+      id: uid("act"),
+      section,
+      action,
+      detail,
+      timestamp: new Date().toISOString(),
+    };
+    setContent((prev) => ({
+      ...prev,
+      activities: [entry, ...(prev.activities ?? [])].slice(0, 40),
+    }));
+  }, []);
+
   const resetContent = useCallback(() => setContent(DEFAULT_CONTENT), []);
 
   const login = useCallback((email: string, password: string, remember: boolean) => {
@@ -111,8 +131,18 @@ export function SiteProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ content, hydrated, update, resetContent, isAdmin, login, logout }),
-    [content, hydrated, update, resetContent, isAdmin, login, logout],
+    () => ({
+      content,
+      hydrated,
+      update,
+      replaceContent,
+      logActivity,
+      resetContent,
+      isAdmin,
+      login,
+      logout,
+    }),
+    [content, hydrated, update, replaceContent, logActivity, resetContent, isAdmin, login, logout],
   );
 
   return <SiteContext.Provider value={value}>{children}</SiteContext.Provider>;

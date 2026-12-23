@@ -67,7 +67,7 @@ function ContactPage() {
       />
       <section className="py-20 sm:py-24">
         <div className="container-site grid gap-8 lg:grid-cols-[1.15fr_0.85fr]">
-          <Reveal>
+          <Reveal className="min-w-0">
             <div className="card-soft p-6 sm:p-10">
               <h2 className="text-2xl font-semibold text-forest sm:text-3xl">
                 {content.contact.formHeading}
@@ -144,7 +144,7 @@ function ContactPage() {
             </div>
           </Reveal>
 
-          <Reveal delay={120}>
+          <Reveal delay={120} className="min-w-0">
             <div className="card-soft h-full p-6 sm:p-9">
               <h2 className="text-xl font-semibold text-forest">{content.settings.siteName}</h2>
               <div className="mt-6">
@@ -156,7 +156,7 @@ function ContactPage() {
       </section>
       <section className="pb-20 sm:pb-24">
         <div className="container-site">
-          <Reveal>
+          <Reveal className="min-w-0">
             <MapEmbed className="h-[420px]" />
           </Reveal>
         </div>

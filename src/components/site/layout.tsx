@@ -212,7 +212,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-primary-foreground/15">
-        <div className="container-site flex flex-col gap-2 py-6 pr-20 text-xs text-primary-foreground/65 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+        <div className="container-site flex flex-col gap-2 py-6 pb-20 pr-16 text-xs text-primary-foreground/65 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:pb-6 sm:pr-24">
           <p>{COPYRIGHT_LINE}</p>
           <p>{CREDIT_LINE}</p>
           <Link to="/admin/login" className="font-semibold text-primary-foreground/80 underline-offset-4 hover:text-gold hover:underline">

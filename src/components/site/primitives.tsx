@@ -7,6 +7,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { createPortal } from "react-dom";
 
 import { FALLBACK_IMAGE } from "@/lib/site-defaults";
 import { useSite } from "@/lib/site-store";
@@ -229,11 +230,11 @@ export function Modal({
     };
   }, [open, onClose]);
 
-  if (!open) return null;
+  if (!open || typeof document === "undefined") return null;
   const width = size === "sm" ? "max-w-md" : size === "lg" ? "max-w-3xl" : "max-w-xl";
 
-  return (
-    <div className="fixed inset-0 z-[80] flex items-end justify-center p-0 sm:items-center sm:p-4">
+  return createPortal(
+    <div className="fixed inset-0 z-[100] flex items-end justify-center p-0 sm:items-center sm:p-6">
       <button
         type="button"
         aria-label="Close dialog"
@@ -244,7 +245,7 @@ export function Modal({
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className={`pop-in relative flex max-h-[92vh] w-full ${width} flex-col overflow-hidden rounded-t-3xl bg-card shadow-elegant sm:rounded-3xl`}
+        className={`pop-in relative flex max-h-[88dvh] w-full ${width} flex-col overflow-hidden rounded-t-3xl bg-card shadow-elegant sm:max-h-[90dvh] sm:rounded-3xl`}
       >
         <div className="flex items-center justify-between gap-4 border-b px-5 py-4 sm:px-6">
           <h3 className="min-w-0 truncate text-lg font-semibold text-forest">{title}</h3>
@@ -264,15 +265,19 @@ export function Modal({
           </div>
         ) : null}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
-const ToastContext = createContext<(message: string) => void>(() => {});
+type ToastVariant = "success" | "error";
+const ToastContext = createContext<(message: string, variant?: ToastVariant) => void>(() => {});
 
 export function ToastProvider({ children }: { children: ReactNode }) {
-  const [toast, setToast] = useState<{ id: number; message: string } | null>(null);
-  const show = useCallback((message: string) => setToast({ id: Date.now(), message }), []);
+  const [toast, setToast] = useState<{ id: number; message: string; variant: ToastVariant } | null>(null);
+  const show = useCallback((message: string, variant: ToastVariant = "success") => {
+    setToast({ id: Date.now(), message, variant });
+  }, []);
 
   useEffect(() => {
     if (!toast) return;
@@ -287,9 +292,16 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         <div
           key={toast.id}
           role="status"
-          className="pop-in fixed bottom-5 left-1/2 z-[90] flex -translate-x-1/2 items-center gap-2 rounded-full bg-forest px-5 py-3 text-sm font-medium text-primary-foreground shadow-elegant"
+          className={`pop-in fixed bottom-5 left-1/2 z-[110] flex -translate-x-1/2 items-center gap-2 rounded-full px-5 py-3 text-sm font-medium shadow-elegant ${
+            toast.variant === "error"
+              ? "bg-destructive text-destructive-foreground"
+              : "bg-forest text-primary-foreground"
+          }`}
         >
-          <Icon name="check" className="h-4 w-4 text-gold" />
+          <Icon
+            name={toast.variant === "error" ? "alertCircle" : "check"}
+            className={`h-4 w-4 ${toast.variant === "error" ? "text-destructive-foreground" : "text-gold"}`}
+          />
           {toast.message}
         </div>
       ) : null}

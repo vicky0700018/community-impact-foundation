@@ -1,5 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useEffect, useState, type FormEvent } from "react";
 
 import { Icon, LogoMark } from "@/components/site/icons";
 import { useSite } from "@/lib/site-store";
@@ -18,15 +18,28 @@ export const Route = createFileRoute("/admin/login")({
 
 function AdminLoginPage() {
   const { isAdmin, login, logout } = useSite();
+  const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [show, setShow] = useState(false);
   const [remember, setRemember] = useState(false);
   const [error, setError] = useState("");
 
+  useEffect(() => {
+    if (isAdmin === true) {
+      void navigate({ to: "/admin", replace: true });
+    }
+  }, [isAdmin, navigate]);
+
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    setError(login(email, password, remember) ? "" : "Incorrect email or password.");
+    const ok = login(email, password, remember);
+    if (ok) {
+      setError("");
+      void navigate({ to: "/admin", replace: true });
+    } else {
+      setError("Incorrect email or password.");
+    }
   };
 
   return (
@@ -46,12 +59,15 @@ function AdminLoginPage() {
         {isAdmin ? (
           <div role="status" className="mt-7 rounded-2xl bg-secondary p-6 text-center">
             <p className="font-semibold text-forest">You are signed in.</p>
-            <p className="mt-2 text-sm text-muted-foreground">
-              The admin dashboard has not been built yet.
-            </p>
-            <button type="button" onClick={logout} className="btn btn-outline btn-sm mt-5">
-              Logout
-            </button>
+            <p className="mt-2 text-sm text-muted-foreground">Opening the Admin Dashboard...</p>
+            <div className="mt-5 flex flex-wrap justify-center gap-2.5">
+              <Link to="/admin" className="btn btn-primary btn-sm">
+                Open Dashboard
+              </Link>
+              <button type="button" onClick={logout} className="btn btn-outline btn-sm">
+                Logout
+              </button>
+            </div>
           </div>
         ) : (
           <form onSubmit={submit} noValidate className="mt-7 space-y-4">
@@ -128,7 +144,10 @@ function AdminLoginPage() {
           </form>
         )}
 
-        <Link to="/" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-forest">
+        <Link
+          to="/"
+          className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-forest"
+        >
           <Icon name="chevronLeft" className="h-4 w-4" />
           Back to website
         </Link>

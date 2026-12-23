@@ -20,7 +20,7 @@ function GalleryPage() {
   const navigate = Route.useNavigate();
   const all = visible(content.gallery);
   const categories = Array.from(
-    new Set<string>([...GALLERY_CATEGORIES, ...all.map((item) => item.category)]),
+    new Set<string>([...(content.galleryCategories ?? GALLERY_CATEGORIES), ...all.map((item) => item.category)]),
   );
   const active = category && categories.includes(category) ? category : "All";
   const items = active === "All" ? all : all.filter((item) => item.category === active);

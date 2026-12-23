@@ -11,6 +11,7 @@ import {
   MapEmbed,
   MissionVision,
   StatsBand,
+  TestimonialCards,
 } from "@/components/site/sections";
 import { pageHead } from "@/lib/site-head";
 import { useSeo, useSite, visible } from "@/lib/site-store";
@@ -28,6 +29,7 @@ function HomePage() {
   const featured = visible(content.gallery)
     .filter((item) => item.featured)
     .slice(0, 6);
+  const hasTestimonials = visible(content.testimonials).length > 0;
 
   return (
     <>
@@ -40,7 +42,7 @@ function HomePage() {
           className="hero-zoom absolute inset-0 -z-20 h-full w-full object-cover"
         />
         <div className="absolute inset-0 -z-10" style={{ backgroundImage: "var(--gradient-hero)" }} />
-        <div className="container-site py-20">
+        <div className="container-site py-16 sm:py-20">
           <div className="max-w-2xl">
             <span className="hero-rise inline-flex items-center gap-2 rounded-full border border-gold/50 bg-gold/15 px-4 py-1.5 text-xs font-semibold tracking-wide text-gold backdrop-blur-sm">
               <Icon name="shield" className="h-3.5 w-3.5" />
@@ -62,11 +64,11 @@ function HomePage() {
               className="hero-rise mt-9 flex flex-col gap-3 sm:flex-row"
               style={{ animationDelay: "360ms" }}
             >
-              <Link to="/about" className="btn btn-gold">
+              <Link to={(home.heroPrimaryLink || "/about") as "/about"} className="btn btn-gold">
                 {home.heroPrimaryLabel}
                 <Icon name="arrowRight" className="h-4 w-4" />
               </Link>
-              <Link to="/contact" className="btn btn-light">
+              <Link to={(home.heroSecondaryLink || "/contact") as "/contact"} className="btn btn-light">
                 {home.heroSecondaryLabel}
               </Link>
             </div>
@@ -94,7 +96,7 @@ function HomePage() {
       {/* B. Introduction */}
       <section className="py-20 sm:py-24">
         <div className="container-site grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <Reveal>
+          <Reveal className="min-w-0">
             <div className="relative mx-auto max-w-xl pr-4 pb-6 sm:pr-6">
               <div className="absolute right-0 bottom-0 h-[85%] w-[85%] rounded-[2rem] border-2 border-gold/60" />
               <div className="relative overflow-hidden rounded-[2rem] shadow-elegant">
@@ -104,8 +106,8 @@ function HomePage() {
                   className="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-105"
                 />
               </div>
-              <div className="absolute -bottom-1 left-4 flex items-center gap-3 rounded-2xl bg-card px-4 py-3 shadow-elegant sm:left-8">
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-secondary text-primary">
+              <div className="absolute -bottom-1 left-4 z-10 flex max-w-[calc(100%-2rem)] items-center gap-3 rounded-2xl bg-card px-4 py-3 shadow-elegant sm:left-8">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-secondary text-primary">
                   <Icon name="building" />
                 </span>
                 <span className="text-sm leading-tight">
@@ -115,7 +117,7 @@ function HomePage() {
               </div>
             </div>
           </Reveal>
-          <Reveal delay={120}>
+          <Reveal delay={120} className="min-w-0">
             <span className="eyebrow">About the Foundation</span>
             <h2 className="mt-3 text-3xl leading-tight font-semibold text-balance text-forest sm:text-4xl">
               {home.introHeading}
@@ -218,6 +220,22 @@ function HomePage() {
         </section>
       ) : null}
 
+      {/* G2. Testimonials */}
+      {home.showTestimonials !== false && hasTestimonials ? (
+        <section className="py-20 sm:py-24" style={{ backgroundImage: "var(--gradient-soft)" }}>
+          <div className="container-site">
+            <SectionHeading
+              eyebrow="Voices"
+              title="Community Perspectives"
+              intro="Illustrative testimonials demonstrating how feedback from community members, volunteers, and partners can be shared."
+            />
+            <div className="mt-12">
+              <TestimonialCards />
+            </div>
+          </div>
+        </section>
+      ) : null}
+
       {/* H. Get Involved */}
       <CtaBand />
 
@@ -226,8 +244,8 @@ function HomePage() {
         <div className="container-site">
           <SectionHeading eyebrow="Find Us" title="Visit or Contact the Foundation" />
           <div className="mt-12 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-            <Reveal>
-              <div className="card-soft h-full p-7 sm:p-9">
+            <Reveal className="min-w-0">
+              <div className="card-soft h-full p-6 sm:p-9">
                 <h3 className="text-xl font-semibold text-forest">{content.settings.siteName}</h3>
                 <div className="mt-6">
                   <ContactDetails />
@@ -237,8 +255,8 @@ function HomePage() {
                 </Link>
               </div>
             </Reveal>
-            <Reveal delay={120}>
-              <MapEmbed className="h-full min-h-[320px]" />
+            <Reveal delay={120} className="min-w-0">
+              <MapEmbed className="h-full min-h-[280px] sm:min-h-[320px]" />
             </Reveal>
           </div>
         </div>

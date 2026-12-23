@@ -49,7 +49,9 @@ export const DEFAULT_CONTENT: SiteContent = {
       "Global Social Development Foundation is committed to supporting communities and promoting positive social development through meaningful social work initiatives.",
     heroImage: "/images/hero-community.jpg",
     heroPrimaryLabel: "Discover Our Mission",
+    heroPrimaryLink: "/about",
     heroSecondaryLabel: "Get Involved",
+    heroSecondaryLink: "/contact",
     introHeading: "Empowering Communities Through Social Development",
     introBody:
       "Global Social Development Foundation is a registered Section 8 non-governmental organisation focused on social work activities. Incorporated in Pune District, Maharashtra, the Foundation has been formed to encourage community-led development, awareness and participation.\n\nAs a newly established not-for-profit company, we are building our programmes step by step, with transparency and accountability at the centre of everything we plan to do.",
@@ -63,11 +65,14 @@ export const DEFAULT_CONTENT: SiteContent = {
       "The social development themes the Foundation proposes to work on. These are planned focus areas, shown here as illustrative content.",
     showImpact: true,
     showGallery: true,
+    showTestimonials: true,
     ctaHeading: "Together, We Can Make a Difference.",
     ctaBody:
       "Whether you are an individual, a community group or an organisation, we would be glad to hear from you. Connect with the Foundation to explore how we can work together for positive social development.",
     ctaPrimaryLabel: "Contact Our Foundation",
+    ctaPrimaryLink: "/contact",
     ctaSecondaryLabel: "Explore Opportunities",
+    ctaSecondaryLink: "/initiatives",
   },
   about: {
     overview:
@@ -182,16 +187,16 @@ export const DEFAULT_CONTENT: SiteContent = {
     { id: "in8", title: "Social Awareness Campaigns", description: "Proposed campaigns that start conversations on important social issues.", details: "This proposed initiative category covers street plays, talks and community campaigns on social themes. Details will be published once programmes are planned.", image: "/images/social-awareness.jpg", icon: "megaphone", visible: true },
   ],
   stats: [
-    { id: "st1", label: "Communities We Aim to Reach", value: 25, suffix: "+", visible: true },
-    { id: "st2", label: "Volunteers We Hope to Engage", value: 150, suffix: "+", visible: true },
-    { id: "st3", label: "Awareness Sessions Planned", value: 40, suffix: "+", visible: true },
-    { id: "st4", label: "Proposed Focus Areas", value: 8, suffix: "", visible: true },
+    { id: "st1", label: "Communities We Aim to Reach", value: 25, suffix: "+", visible: true, verified: false },
+    { id: "st2", label: "Volunteers We Hope to Engage", value: 150, suffix: "+", visible: true, verified: false },
+    { id: "st3", label: "Awareness Sessions Planned", value: 40, suffix: "+", visible: true, verified: false },
+    { id: "st4", label: "Proposed Focus Areas", value: 8, suffix: "", visible: true, verified: false },
   ],
   progress: [
-    { id: "pr1", label: "Community needs assessment", percent: 60, visible: true },
-    { id: "pr2", label: "Initiative planning", percent: 45, visible: true },
-    { id: "pr3", label: "Volunteer network building", percent: 30, visible: true },
-    { id: "pr4", label: "Awareness material preparation", percent: 50, visible: true },
+    { id: "pr1", label: "Community needs assessment", percent: 60, visible: true, verified: false },
+    { id: "pr2", label: "Initiative planning", percent: 45, visible: true, verified: false },
+    { id: "pr3", label: "Volunteer network building", percent: 30, visible: true, verified: false },
+    { id: "pr4", label: "Awareness material preparation", percent: 50, visible: true, verified: false },
   ],
   impactSections: [
     { id: "im1", title: "Our Commitment", body: "We are committed to honest, community-centred social work. We will report on our activities openly and only share results that we can stand behind.", image: "/images/foundation-intro.jpg", visible: true },
@@ -220,13 +225,19 @@ export const DEFAULT_CONTENT: SiteContent = {
     { id: "d2", name: "Vandana Nitin Bansude", role: "Director", bio: "Director of Global Social Development Foundation. Profile details to be added.", image: "", visible: true },
   ],
   testimonials: [
-    { id: "t1", name: "Sample Community Member", role: "Demo testimonial", quote: "This is a sample testimonial showing how feedback from community members could be presented here in the future.", visible: true },
-    { id: "t2", name: "Sample Volunteer", role: "Demo testimonial", quote: "This is a sample testimonial showing how a volunteer's experience with the Foundation could be shared.", visible: true },
-    { id: "t3", name: "Sample Partner Organisation", role: "Demo testimonial", quote: "This is a sample testimonial showing how a partner organisation's words could appear once partnerships exist.", visible: true },
+    { id: "t1", name: "Sample Community Member", role: "Demo testimonial", quote: "This is a sample testimonial showing how feedback from community members could be presented here in the future.", visible: true, isDemo: true },
+    { id: "t2", name: "Sample Volunteer", role: "Demo testimonial", quote: "This is a sample testimonial showing how a volunteer's experience with the Foundation could be shared.", visible: true, isDemo: true },
+    { id: "t3", name: "Sample Partner Organisation", role: "Demo testimonial", quote: "This is a sample testimonial showing how a partner organisation's words could appear once partnerships exist.", visible: true, isDemo: true },
   ],
   enquiries: [
     { id: "e1", name: "Sample Enquirer One", email: "sample.one@example.com", phone: "0000000000", subject: "Sample: Volunteering enquiry", message: "This is a sample enquiry included to demonstrate the enquiry management screen.", date: "2026-12-20T10:15:00.000Z", read: false, status: "New" },
     { id: "e2", name: "Sample Enquirer Two", email: "sample.two@example.com", phone: "0000000000", subject: "Sample: Partnership question", message: "This is a sample enquiry included to demonstrate statuses and read/unread handling.", date: "2026-12-18T14:40:00.000Z", read: true, status: "In Progress" },
     { id: "e3", name: "Sample Enquirer Three", email: "sample.three@example.com", phone: "0000000000", subject: "Sample: General information", message: "This is a sample enquiry included to demonstrate a resolved conversation.", date: "2026-12-15T09:05:00.000Z", read: true, status: "Resolved" },
+  ],
+  galleryCategories: [...GALLERY_CATEGORIES],
+  activities: [
+    { id: "act-1", action: "Initialised", section: "System", detail: "Loaded default Foundation content and sample records.", timestamp: "2026-12-20T09:00:00.000Z" },
+    { id: "act-2", action: "Published", section: "Initiatives", detail: "8 proposed initiative categories prepared for review.", timestamp: "2026-12-20T09:30:00.000Z" },
+    { id: "act-3", action: "Received", section: "Enquiries", detail: "Sample volunteering enquiry added to inbox.", timestamp: "2026-12-20T10:15:00.000Z" },
   ],
 };

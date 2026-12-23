@@ -147,6 +147,34 @@ const ICONS: Record<string, ReactNode> = {
       <circle cx="4" cy="4" r="2" />
     </>
   ),
+  refresh: p("M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"),
+  copy: (
+    <>
+      <rect x="9" y="9" width="13" height="13" rx="2" />
+      {p("M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1")}
+    </>
+  ),
+  filter: p("M22 3H2l8 9.46V19l4 2v-8.54L22 3z"),
+  externalLink: p("M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"),
+  alertCircle: (
+    <>
+      <circle cx="12" cy="12" r="10" />
+      {p("M12 8v4M12 16h.01")}
+    </>
+  ),
+  lock: (
+    <>
+      <rect x="3" y="11" width="18" height="11" rx="2" />
+      {p("M7 11V7a5 5 0 0 1 10 0v4")}
+    </>
+  ),
+  list: p("M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"),
+  save: (
+    <>
+      {p("M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z")}
+      {p("M17 21v-8H7v8M7 3v5h8")}
+    </>
+  ),
 };
 
 /** Icons an admin can choose for content cards. */

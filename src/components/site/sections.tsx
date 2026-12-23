@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
 import { useSite, visible } from "@/lib/site-store";
 import type { GalleryItem } from "@/lib/site-types";
@@ -83,11 +84,16 @@ export function StatsBand() {
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {stats.map((stat, index) => (
           <Reveal key={stat.id} delay={index * 90}>
-            <div className="card-soft h-full p-6 text-center sm:p-8">
-              <p className="font-display text-4xl font-semibold text-primary sm:text-5xl">
+            <div className="card-soft h-full p-5 text-center sm:p-8">
+              <p className="font-display text-3xl font-semibold text-primary sm:text-5xl">
                 <Counter value={stat.value} suffix={stat.suffix} />
               </p>
-              <p className="mt-2 text-sm font-medium text-muted-foreground">{stat.label}</p>
+              <p className="mt-2 text-xs font-medium text-muted-foreground sm:text-sm">{stat.label}</p>
+              {stat.verified ? (
+                <span className="mt-2 inline-block rounded-full bg-secondary px-2.5 py-0.5 text-[0.65rem] font-semibold tracking-wider text-primary uppercase">
+                  Verified
+                </span>
+              ) : null}
             </div>
           </Reveal>
         ))}
@@ -110,7 +116,14 @@ export function ProgressBars() {
         return (
           <Reveal key={item.id}>
             <div className="flex items-baseline justify-between gap-4 text-sm font-semibold text-forest">
-              <span>{item.label}</span>
+              <span className="flex items-center gap-2">
+                <span>{item.label}</span>
+                {item.verified ? (
+                  <span className="rounded-full bg-secondary px-2 py-0.5 text-[0.65rem] font-semibold tracking-wider text-primary uppercase">
+                    Verified
+                  </span>
+                ) : null}
+              </span>
               <span className="tabular-nums text-teal">{percent}%</span>
             </div>
             <div
@@ -139,11 +152,18 @@ export function TestimonialCards() {
   if (items.length === 0) return null;
   return (
     <div>
-      <div className="grid gap-6 md:grid-cols-3">
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((item, index) => (
-          <Reveal key={item.id} delay={index * 100}>
+          <Reveal key={item.id} delay={(index % 3) * 100}>
             <figure className="card-soft card-lift flex h-full flex-col p-7">
-              <Icon name="quote" className="h-8 w-8 text-gold" />
+              <div className="flex items-center justify-between gap-2">
+                <Icon name="quote" className="h-8 w-8 text-gold" />
+                {item.isDemo !== false && content.settings.showDemoLabels ? (
+                  <span className="rounded-full border border-gold/60 bg-gold/15 px-2.5 py-0.5 text-[0.68rem] font-semibold text-forest">
+                    Sample
+                  </span>
+                ) : null}
+              </div>
               <blockquote className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">
                 “{item.quote}”
               </blockquote>
@@ -196,16 +216,16 @@ function Lightbox({
     };
   }, [go, onClose]);
 
-  if (!item) return null;
+  if (!item || typeof document === "undefined") return null;
   const arrow =
-    "grid h-11 w-11 shrink-0 place-items-center rounded-full bg-primary-foreground/15 text-primary-foreground transition-colors hover:bg-gold hover:text-forest";
+    "grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary-foreground/15 text-primary-foreground transition-colors hover:bg-gold hover:text-forest sm:h-11 sm:w-11";
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-label={`Image viewer: ${item.title}`}
-      className="fade-in fixed inset-0 z-[80] flex flex-col bg-forest/95 backdrop-blur-md"
+      className="fade-in fixed inset-0 z-[100] flex flex-col bg-forest/95 backdrop-blur-md"
     >
       <div className="flex items-center justify-between gap-4 px-4 py-4 text-primary-foreground sm:px-8">
         <p className="text-sm font-medium text-primary-foreground/75">
@@ -234,7 +254,8 @@ function Lightbox({
         <p className="font-display text-lg font-semibold">{item.title}</p>
         <p className="text-sm text-gold">{item.category}</p>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
@@ -263,11 +284,11 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
                 alt={item.title}
                 className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
               />
-              <span className="absolute inset-0 flex flex-col justify-end bg-linear-to-t from-forest/85 via-forest/10 to-transparent p-3 text-left opacity-100 transition-opacity duration-300 sm:p-5 lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-visible:opacity-100">
-                <span className="text-[0.65rem] font-semibold tracking-wider text-gold uppercase sm:text-xs">
+              <span className="absolute inset-0 flex flex-col justify-end bg-linear-to-t from-forest/85 via-forest/15 to-transparent p-3 text-left opacity-100 transition-opacity duration-300 sm:p-5 lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-visible:opacity-100">
+                <span className="truncate text-[0.65rem] font-semibold tracking-wider text-gold uppercase sm:text-xs">
                   {item.category}
                 </span>
-                <span className="mt-0.5 text-xs font-semibold text-primary-foreground sm:text-base">
+                <span className="mt-0.5 line-clamp-2 text-xs font-semibold text-primary-foreground sm:text-base">
                   {item.title}
                 </span>
               </span>
@@ -329,7 +350,7 @@ export function MapEmbed({ className = "" }: { className?: string }) {
         src={`https://www.google.com/maps?q=${encodeURIComponent(query)}&output=embed`}
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"
-        className="h-full min-h-[320px] w-full border-0"
+        className="h-full min-h-[280px] w-full border-0 sm:min-h-[320px]"
       />
     </div>
   );
@@ -356,11 +377,11 @@ export function CtaBand() {
                 {home.ctaBody}
               </p>
               <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-                <Link to="/contact" className="btn btn-gold">
+                <Link to={(home.ctaPrimaryLink || "/contact") as "/contact"} className="btn btn-gold">
                   {home.ctaPrimaryLabel}
                   <Icon name="arrowRight" className="h-4 w-4" />
                 </Link>
-                <Link to="/initiatives" className="btn btn-light">
+                <Link to={(home.ctaSecondaryLink || "/initiatives") as "/initiatives"} className="btn btn-light">
                   {home.ctaSecondaryLabel}
                 </Link>
               </div>

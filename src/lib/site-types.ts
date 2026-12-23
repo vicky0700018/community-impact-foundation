@@ -15,8 +15,8 @@ export type Initiative = {
   icon: string;
   visible: boolean;
 };
-export type Stat = { id: string; label: string; value: number; suffix: string; visible: boolean };
-export type ProgressItem = { id: string; label: string; percent: number; visible: boolean };
+export type Stat = { id: string; label: string; value: number; suffix: string; visible: boolean; verified?: boolean };
+export type ProgressItem = { id: string; label: string; percent: number; visible: boolean; verified?: boolean };
 export type ImpactSection = {
   id: string;
   title: string;
@@ -45,6 +45,7 @@ export type Testimonial = {
   name: string;
   role: string;
   quote: string;
+  isDemo?: boolean;
   visible: boolean;
 };
 export type ValueItem = {
@@ -72,7 +73,9 @@ export type HomeContent = {
   heroDescription: string;
   heroImage: string;
   heroPrimaryLabel: string;
+  heroPrimaryLink?: string;
   heroSecondaryLabel: string;
+  heroSecondaryLink?: string;
   introHeading: string;
   introBody: string;
   introImage: string;
@@ -82,10 +85,13 @@ export type HomeContent = {
   focusIntro: string;
   showImpact: boolean;
   showGallery: boolean;
+  showTestimonials?: boolean;
   ctaHeading: string;
   ctaBody: string;
   ctaPrimaryLabel: string;
+  ctaPrimaryLink?: string;
   ctaSecondaryLabel: string;
+  ctaSecondaryLink?: string;
 };
 export type AboutContent = {
   overview: string;
@@ -118,6 +124,14 @@ export type SettingsContent = {
 };
 export type ProfileContent = { name: string; role: string; email: string };
 
+export type AdminActivity = {
+  id: string;
+  action: string;
+  section: string;
+  detail: string;
+  timestamp: string;
+};
+
 export type SiteContent = {
   home: HomeContent;
   about: AboutContent;
@@ -137,4 +151,6 @@ export type SiteContent = {
   directors: Director[];
   testimonials: Testimonial[];
   enquiries: Enquiry[];
+  galleryCategories?: string[];
+  activities?: AdminActivity[];
 };

@@ -38,7 +38,7 @@ function ImpactPage() {
         <div className="container-site space-y-16 sm:space-y-24">
           {sections.map((section, index) => (
             <div key={section.id} className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-              <Reveal className={index % 2 === 1 ? "lg:order-2" : ""}>
+              <Reveal className={`min-w-0 ${index % 2 === 1 ? "lg:order-2" : ""}`}>
                 <div className="overflow-hidden rounded-[2rem] shadow-elegant">
                   <SafeImage
                     src={section.image}
@@ -47,7 +47,7 @@ function ImpactPage() {
                   />
                 </div>
               </Reveal>
-              <Reveal delay={120}>
+              <Reveal delay={120} className="min-w-0">
                 <span className="font-display text-5xl font-semibold text-gold/70">
                   {String(index + 1).padStart(2, "0")}
                 </span>
